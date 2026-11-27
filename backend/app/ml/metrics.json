@@ -1,0 +1,428 @@
+{
+  "config": {
+    "use_sender": true,
+    "chosen_C": {
+      "is_transaction": 30.0,
+      "type": 3.0,
+      "category": 3.0,
+      "direction": 3.0
+    },
+    "accept_threshold": 0.99,
+    "ignore_threshold": 0.4,
+    "threshold_rule": "accept: OOF precision >= 0.99; ignore: <= 1% of transactions below"
+  },
+  "cv_macro_f1": {
+    "is_transaction": {
+      "3.0": 0.8066,
+      "30.0": 0.8129
+    },
+    "type": {
+      "3.0": 0.2235,
+      "30.0": 0.2145
+    },
+    "category": {
+      "3.0": 0.8006,
+      "30.0": 0.7951
+    },
+    "direction": {
+      "3.0": 0.759,
+      "30.0": 0.7287
+    }
+  },
+  "splits": {
+    "test_unseen_template": {
+      "n": 2919,
+      "tasks": {
+        "is_transaction": {
+          "n": 2919,
+          "accuracy": 0.8722,
+          "macro_f1": 0.8076,
+          "worst_templates": [
+            {
+              "template_id": "billrem_ar_1",
+              "n": 124,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "bal_en_2",
+              "n": 113,
+              "accuracy": 0.044
+            },
+            {
+              "template_id": "dec_ar_2",
+              "n": 114,
+              "accuracy": 0.202
+            },
+            {
+              "template_id": "promo_ar_discount",
+              "n": 78,
+              "accuracy": 0.423
+            }
+          ],
+          "precision": 0.852,
+          "recall": 0.9976,
+          "f1": 0.9191
+        },
+        "type": {
+          "n": 2919,
+          "accuracy": 0.8119,
+          "macro_f1": 0.5826,
+          "worst_templates": [
+            {
+              "template_id": "billrem_ar_1",
+              "n": 124,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "promo_ar_discount",
+              "n": 78,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "nbe_credit_ar",
+              "n": 97,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "sec_en_pwd",
+              "n": 117,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "info_en_stmt",
+              "n": 20,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "dec_ar_2",
+              "n": 114,
+              "accuracy": 0.237
+            },
+            {
+              "template_id": "bal_en_2",
+              "n": 113,
+              "accuracy": 0.814
+            },
+            {
+              "template_id": "bm_instapay_in_ar",
+              "n": 64,
+              "accuracy": 0.922
+            }
+          ]
+        },
+        "category": {
+          "n": 2124,
+          "accuracy": 0.8757,
+          "macro_f1": 0.8823,
+          "worst_templates": [
+            {
+              "template_id": "nbe_credit_ar",
+              "n": 97,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "qnb_purchase_ar",
+              "n": 455,
+              "accuracy": 0.851
+            },
+            {
+              "template_id": "bm_fee_ar",
+              "n": 131,
+              "accuracy": 0.855
+            },
+            {
+              "template_id": "nbe_purchase_ar",
+              "n": 473,
+              "accuracy": 0.896
+            },
+            {
+              "template_id": "bm_ecom_en",
+              "n": 366,
+              "accuracy": 0.915
+            }
+          ]
+        },
+        "direction": {
+          "n": 2124,
+          "accuracy": 0.8804,
+          "macro_f1": 0.7716,
+          "worst_templates": [
+            {
+              "template_id": "bm_salary_en",
+              "n": 93,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "nbe_credit_ar",
+              "n": 97,
+              "accuracy": 0.0
+            },
+            {
+              "template_id": "bm_instapay_in_ar",
+              "n": 64,
+              "accuracy": 0.0
+            }
+          ]
+        }
+      },
+      "gate_thresholds": [
+        {
+          "threshold": 0.5,
+          "precision": 0.852,
+          "recall": 0.9976,
+          "false_accepts": 368
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.8639,
+          "recall": 0.9506,
+          "false_accepts": 318
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.868,
+          "recall": 0.8517,
+          "false_accepts": 275
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.8776,
+          "recall": 0.7665,
+          "false_accepts": 227
+        },
+        {
+          "threshold": 0.95,
+          "precision": 0.908,
+          "recall": 0.7293,
+          "false_accepts": 157
+        },
+        {
+          "threshold": 0.99,
+          "precision": 0.996,
+          "recall": 0.5829,
+          "false_accepts": 5
+        }
+      ],
+      "decision_counts": {
+        "accept": 1243,
+        "review": 1270,
+        "ignore": 406
+      },
+      "rule_baseline": {
+        "is_transaction_accuracy": 0.8325,
+        "transaction_precision": 1.0,
+        "transaction_recall": 0.7698,
+        "transaction_f1": 0.8699,
+        "direction_accuracy_on_parsed": 1.0,
+        "n": 2919
+      }
+    },
+    "test_unseen_merchant": {
+      "n": 1282,
+      "tasks": {
+        "is_transaction": {
+          "n": 1282,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "worst_templates": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type": {
+          "n": 1282,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "worst_templates": []
+        },
+        "category": {
+          "n": 1150,
+          "accuracy": 0.6009,
+          "macro_f1": 0.6084,
+          "worst_templates": [
+            {
+              "template_id": "nbe_purchase_card_ar",
+              "n": 95,
+              "accuracy": 0.474
+            },
+            {
+              "template_id": "cib_purchase_short",
+              "n": 118,
+              "accuracy": 0.534
+            },
+            {
+              "template_id": "cib_ecom",
+              "n": 71,
+              "accuracy": 0.535
+            },
+            {
+              "template_id": "bm_charged",
+              "n": 90,
+              "accuracy": 0.556
+            },
+            {
+              "template_id": "cib_purchase",
+              "n": 102,
+              "accuracy": 0.569
+            },
+            {
+              "template_id": "qnb_ecom_en",
+              "n": 79,
+              "accuracy": 0.57
+            },
+            {
+              "template_id": "bm_charged_full",
+              "n": 103,
+              "accuracy": 0.573
+            },
+            {
+              "template_id": "nbe_purchase_en",
+              "n": 101,
+              "accuracy": 0.584
+            }
+          ]
+        },
+        "direction": {
+          "n": 1150,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "worst_templates": []
+        }
+      },
+      "gate_thresholds": [
+        {
+          "threshold": 0.5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.95,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.99,
+          "precision": 1.0,
+          "recall": 0.9896,
+          "false_accepts": 0
+        }
+      ],
+      "decision_counts": {
+        "accept": 1138,
+        "review": 12,
+        "ignore": 132
+      },
+      "rule_baseline": {
+        "is_transaction_accuracy": 0.7925,
+        "transaction_precision": 0.9742,
+        "transaction_recall": 0.7896,
+        "transaction_f1": 0.8722,
+        "direction_accuracy_on_parsed": 1.0,
+        "n": 1282
+      }
+    },
+    "real_test": {
+      "n": 2,
+      "tasks": {
+        "is_transaction": {
+          "n": 2,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "worst_templates": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type": {
+          "n": 2,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "worst_templates": []
+        },
+        "category": {
+          "n": 2,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "worst_templates": []
+        },
+        "direction": {
+          "n": 2,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "worst_templates": []
+        }
+      },
+      "gate_thresholds": [
+        {
+          "threshold": 0.5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.95,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        },
+        {
+          "threshold": 0.99,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_accepts": 0
+        }
+      ],
+      "decision_counts": {
+        "accept": 2,
+        "review": 0,
+        "ignore": 0
+      },
+      "rule_baseline": {
+        "is_transaction_accuracy": 1.0,
+        "transaction_precision": 1.0,
+        "transaction_recall": 1.0,
+        "transaction_f1": 1.0,
+        "direction_accuracy_on_parsed": 1.0,
+        "n": 2
+      }
+    }
+  }
+}

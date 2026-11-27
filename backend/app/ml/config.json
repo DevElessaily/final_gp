@@ -1,0 +1,12 @@
+{
+  "use_sender": true,
+  "chosen_C": {
+    "is_transaction": 30.0,
+    "type": 3.0,
+    "category": 3.0,
+    "direction": 3.0
+  },
+  "accept_threshold": 0.99,
+  "ignore_threshold": 0.4,
+  "threshold_rule": "accept: OOF precision >= 0.99; ignore: <= 1% of transactions below"
+}
