@@ -1,10 +1,30 @@
-# Python dependencies for the FastAPI backend.
-# Install from the project root with:
-#   python -m pip install -r requirements.txt
+﻿# Requirements for running this graduation project
+# =================================================
 #
-# The Termux helper scripts (sms_history_sync.py and scripts/*.py) use only
-# the Python standard library. Flutter packages are listed in pubspec.yaml.
+# 1) Flutter / mobile app (Dart)
+# ------------------------------
+# - Flutter SDK: 3.x (Dart SDK ^3.14.0, see pubspec.yaml)
+# - Android SDK / Android Studio (for Android build/deploy)
+# - Run: flutter pub get
+# - Run app: flutter run -d <device> --dart-define=SMS_API_BASE_URL=http://<backend-ip>:8000
+# - Build APK: flutter build apk --debug --dart-define=SMS_API_BASE_URL=http://<backend-ip>:8000
+# Flutter/Dart package dependencies are managed in pubspec.yaml.
+#
+# 2) Python backend (FastAPI)
+# ---------------------------
+# Install from project root:
+#   python -m pip install -r requirements.txt
+# Run backend:
+#   cd backend
+#   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+#
+# 3) Backend environment/config
+# -----------------------------
+# - Copy backend/.env.example to backend/.env and fill required values.
+# - OpenAI API key/credits needed for online Whisper transcription endpoint.
+# - SQLite is used for local backend storage (financial_coach.db).
 
+# --- Python dependencies ---
 fastapi==0.162.0
 uvicorn[standard]==0.54.0
 sqlalchemy==2.1.6
@@ -15,7 +35,8 @@ python-dotenv==1.2.4
 httpx==0.28.1
 firebase-admin==7.7.0
 aiosmtplib==5.1.3
-# SMS ML training and inference.
+
+# SMS/ML training and inference
 numpy>=1.24,<3
 scikit-learn>=1.3,<2
 joblib>=1.3,<2
